@@ -1,5 +1,5 @@
 const ExpenseExt = {
-  DEFAULT_SERVER: "http://127.0.0.1:3000",
+  DEFAULT_SERVER: "https://3000-e8e6c648-724d-4b01-877e-d6e47c59b862.p3.mlaiworld.com",
 
   normalizeServerUrl(input) {
     let url = String(input || "").trim();
