@@ -21,5 +21,5 @@ Chrome asks for permission the first time you connect to a server other than `lo
 
 ## Notes
 
-- The extension needs the server to allow the extension origin. The bundled Django API allows authenticated token requests from other origins; if you restrict CORS in deployment, allow `chrome-extension://` origins.
+- Cross-origin requests use the extension's host permissions, so the server needs no CORS change. Only `localhost:3000` and `127.0.0.1:3000` are pre-allowed; other servers are requested on sign-in.
 - Reload the extension from `chrome://extensions` after changing files in this folder.
