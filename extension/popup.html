@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="24" height="24" />
+        <span>Expense Tracker</span>
+      </div>
+      <div id="user-box" class="user-box hidden">
+        <span id="user-name" class="user"></span>
+        <button id="sign-out" class="link" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <p id="error" class="error hidden" role="alert"></p>
+
+    <section id="login-view" class="hidden">
+      <h1>Sign in</h1>
+      <p class="muted">Connect the extension to your expense tracker server.</p>
+      <form id="login-form">
+        <label>
+          Server URL
+          <input id="server-url" required placeholder="http://127.0.0.1:3000" />
+        </label>
+        <label>
+          Username
+          <input id="login-username" required autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input id="login-password" type="password" required autocomplete="current-password" />
+        </label>
+        <button type="submit" id="login-btn">Sign in</button>
+      </form>
+    </section>
+
+    <main id="app-view" class="hidden">
+      <section class="stats">
+        <article>
+          <p class="label">This month</p>
+          <p class="value" id="stat-month">—</p>
+        </article>
+        <article>
+          <p class="label">All time</p>
+          <p class="value" id="stat-total">—</p>
+        </article>
+        <article>
+          <p class="label">Expenses</p>
+          <p class="value" id="stat-count">—</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="head">
+          <h2>Monthly budgets</h2>
+          <span class="muted">This month</span>
+        </div>
+        <ul id="budget-list" class="budgets"></ul>
+        <p id="no-budgets" class="empty">No budgets set yet.</p>
+      </section>
+
+      <section class="card">
+        <div class="head">
+          <h2>Quick add</h2>
+        </div>
+        <form id="add-form" class="add-form">
+          <label class="wide">
+            Title
+            <input id="add-title" required placeholder="e.g. Lunch" />
+          </label>
+          <label>
+            Amount
+            <input id="add-amount" required type="number" step="0.01" min="0.01" placeholder="0.00" />
+          </label>
+          <label>
+            Date
+            <input id="add-date" required type="date" />
+          </label>
+          <label class="wide">
+            Category
+            <select id="add-category">
+              <option value="">Uncategorized</option>
+            </select>
+          </label>
+          <label class="wide">
+            Notes
+            <input id="add-notes" placeholder="Optional" />
+          </label>
+          <div class="wide">
+            <button type="submit" id="add-btn">Add expense</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="head">
+          <h2>Recent</h2>
+          <button id="open-app" class="link" type="button">Open dashboard</button>
+        </div>
+        <ul id="expense-list" class="expenses"></ul>
+        <p id="no-expenses" class="empty">No expenses yet.</p>
+      </section>
+    </main>
+
+    <script src="common.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

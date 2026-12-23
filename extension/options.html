@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expense Tracker options</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="24" height="24" />
+        <span>Expense Tracker</span>
+      </div>
+    </header>
+
+    <p id="message" class="error hidden" role="alert"></p>
+
+    <section class="card">
+      <div class="head">
+        <h2>Server</h2>
+      </div>
+      <p class="muted">
+        The URL of your expense tracker (for example http://127.0.0.1:3000 or your deployed app).
+      </p>
+      <form id="options-form">
+        <label>
+          Server URL
+          <input id="server-url" required placeholder="http://127.0.0.1:3000" />
+        </label>
+        <button type="submit" id="save-btn">Save</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Account</h2>
+      </div>
+      <p id="account-state" class="muted"></p>
+      <button id="sign-out" class="link danger" type="button">Sign out</button>
+    </section>
+
+    <script src="common.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
